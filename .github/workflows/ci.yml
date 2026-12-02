@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest httpx
+      - name: Run tests
+        run: pytest -v
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t ab-testing:ci .
+      - name: Smoke test the API container
+        run: |
+          docker run -d --name ab-api -p 8000:8000 ab-testing:ci
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:8000/health && break
+            sleep 2
+          done
+          curl -sf http://localhost:8000/health
+          curl -sf "http://localhost:8000/experiment/report?section=decision"
+          curl -sf -X POST http://localhost:8000/analyze/proportions \
+            -H "Content-Type: application/json" \
+            -d '{"control_users":10000,"control_conversions":1000,"treatment_users":10000,"treatment_conversions":1100}'
+      - name: Show logs on failure
+        if: failure()
+        run: docker logs ab-api

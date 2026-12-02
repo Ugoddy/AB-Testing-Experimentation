@@ -1,0 +1,14 @@
+.git
+.github
+__pycache__
+*.pyc
+.pytest_cache
+.ipynb_checkpoints
+notebooks/
+databricks/
+deploy/
+tests/
+artifacts/
+*.md
+.venv
+venv

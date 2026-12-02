@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8
+httpx>=0.27
+matplotlib>=3.8
+jupyter>=1.0
+nbconvert>=7

@@ -1,0 +1,58 @@
+{
+  "experiment": "Product page redesign",
+  "n_users": 100000,
+  "start": "2026-10-05",
+  "end": "2026-10-25",
+  "srm": {
+    "n_control": 50229,
+    "n_treatment": 49771,
+    "observed_ratio_control": 0.50229,
+    "expected_ratio_control": 0.5,
+    "chi2": 2.09764,
+    "p_value": 0.14752669109891742,
+    "srm_detected": false
+  },
+  "primary": {
+    "metric": "converted",
+    "metric_type": "proportion",
+    "control_rate": 0.11672539767863187,
+    "treatment_rate": 0.12481163729882863,
+    "n_control": 50229,
+    "n_treatment": 49771,
+    "abs_diff": 0.008086239620196764,
+    "abs_ci_low": 0.00404693676259131,
+    "abs_ci_high": 0.012125542477802218,
+    "rel_lift": 0.0692757513018698,
+    "rel_ci_low": 0.03408411009377876,
+    "rel_ci_high": 0.10566502392004673,
+    "z_stat": 3.9238491043343786,
+    "p_value": 8.714533097364807e-05,
+    "alpha": 0.05,
+    "significant": true
+  },
+  "bayesian": {
+    "posterior_control": {
+      "alpha": 5864.0,
+      "beta": 44367.0,
+      "mean": 0.11674065815930401
+    },
+    "posterior_treatment": {
+      "alpha": 6213.0,
+      "beta": 43560.0,
+      "mean": 0.1248267132782834
+    },
+    "prob_treatment_better": 0.99997,
+    "expected_loss_treatment": 1.8424940348431147e-08,
+    "expected_loss_control": 0.008081690620830579,
+    "rel_lift_mean": 0.06938840367610719,
+    "rel_lift_ci_low": 0.03405566953852419,
+    "rel_lift_ci_high": 0.10574131417889662,
+    "draws": 200000
+  },
+  "decision": {
+    "decision": "SHIP",
+    "reasons": [
+      "Primary metric up +6.93% (95% CI +3.41% to +10.57%), p = 0.0001"
+    ]
+  }
+}

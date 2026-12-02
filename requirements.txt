@@ -1,0 +1,15 @@
+# Core stats + data
+numpy>=1.26,<3
+pandas>=2.2,<4
+scipy>=1.11,<2
+
+# API
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+pydantic>=2.6,<3
+python-multipart>=0.0.9
+
+# Dashboard
+streamlit>=1.35,<2
+plotly>=5.20,<8
+requests>=2.31,<3
