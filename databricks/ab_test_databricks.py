@@ -8,8 +8,10 @@
 # MAGIC
 # MAGIC **Setup (once):**
 # MAGIC 1. *Workspace → Create → Git folder* and paste `https://github.com/Ugoddy/AB-Testing-Experimentation`
-# MAGIC 2. *Catalog → workspace → default → Create volume* named `ab_data`, upload `data/ab_test_data.csv` into it
-# MAGIC 3. Open this notebook from the Git folder and *Run all* on Serverless compute
+# MAGIC 2. Open this notebook from the Git folder and *Run all* on Serverless compute
+# MAGIC
+# MAGIC The first cell creates the `workspace.default.ab_data` volume and copies `data/ab_test_data.csv`
+# MAGIC from the Git folder into it if it is not there yet - no manual upload needed.
 
 # COMMAND ----------
 
@@ -34,6 +36,19 @@ CATALOG, SCHEMA = "workspace", "default"
 DATA_PATH = os.getenv("AB_DATA_PATH", f"/Volumes/{CATALOG}/{SCHEMA}/ab_data/ab_test_data.csv")
 EXPERIMENT_NAME = "product_page_redesign"
 ALPHA = 0.05
+
+# ---- one-time setup: create the volume and copy the CSV from the Git folder ----
+if DATA_PATH.startswith("/Volumes/"):
+    import shutil
+    try:
+        spark.sql(f"CREATE VOLUME IF NOT EXISTS {CATALOG}.{SCHEMA}.ab_data")  # noqa: F821
+        repo_csv = os.path.join(repo_root, "data", "ab_test_data.csv")
+        if not os.path.exists(DATA_PATH) and os.path.exists(repo_csv):
+            shutil.copy(repo_csv, DATA_PATH)
+            print(f"Copied {repo_csv} -> {DATA_PATH}")
+    except Exception as e:  # noqa: BLE001
+        print("Setup skipped:", e)
+print("Data path:", DATA_PATH)
 
 # COMMAND ----------
 
