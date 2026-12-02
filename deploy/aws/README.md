@@ -38,7 +38,7 @@ docker compose ps                 # both containers should be "running" / "healt
 docker compose logs -f api        # live logs
 
 # deploy a new version after pushing to GitHub
-git pull && docker compose up -d --build
+git pull && docker build -t ab-testing:latest . && docker compose up -d
 ```
 
 If you skipped User data, run the same commands from `user_data.sh` by hand (with `sudo`).

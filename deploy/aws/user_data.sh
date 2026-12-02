@@ -4,6 +4,10 @@
 # It installs Docker, clones the repo and starts the API + dashboard.
 set -euxo pipefail
 
+# 2 GB swap so the build doesn't run out of memory on small (1 GB) instances
+fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+echo '/swapfile none swap sw 0 0' >> /etc/fstab
+
 dnf update -y
 dnf install -y docker git
 systemctl enable --now docker
@@ -19,4 +23,7 @@ cd /home/ec2-user
 git clone https://github.com/Ugoddy/AB-Testing-Experimentation.git
 chown -R ec2-user:ec2-user AB-Testing-Experimentation
 cd AB-Testing-Experimentation
-docker compose up -d --build
+# Amazon Linux's Docker has no buildx, which `docker compose --build` needs,
+# so build the image with plain `docker build`, then start both services.
+docker build -t ab-testing:latest .
+docker compose up -d
